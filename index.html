@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDU SPACE Snow</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height:100vh;
+  overflow:hidden;
+  background:linear-gradient(160deg,#020617,#071b3b,#101827);
+  font-family:Arial,sans-serif;
+  color:white;
+}
+
+.snow {
+  position:fixed;
+  top:-20px;
+  color:white;
+  pointer-events:none;
+  user-select:none;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px #8bdcff;
+}
+
+@keyframes fall {
+  0% { transform:translateY(-10px) translateX(0) rotate(0); }
+  100% { transform:translateY(110vh) translateX(35px) rotate(360deg); }
+}
+
+.content {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+h1 {
+  font-size:48px;
+  letter-spacing:5px;
+  text-shadow:0 0 20px #38bdf8;
+}
+
+p {
+  margin-top:15px;
+  color:#bae6fd;
+  font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<div class="content">
+  <h1>EDU SPACE</h1>
+  <p> DIGITAL LEARNING ❄️ </p>
+</div>
+
+<script>
+for(let i=0;i<65;i++){
+  const s=document.createElement("div");
+  s.className="snow";
+  s.textContent=Math.random()>.5?"❄":"•";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(7+Math.random()*17)+"px";
+  s.style.opacity=.3+Math.random()*.7;
+  s.style.animationDuration=(5+Math.random()*10)+"s";
+  s.style.animationDelay=(-Math.random()*15)+"s";
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
